@@ -1,0 +1,49 @@
+{
+  "build_id": "0-initial",
+  "updated_at": "2026-12-28T07:22:33Z",
+  "universal": [
+    {
+      "path": "features/universal/anti_afk.lua",
+      "name": "anti_afk"
+    },
+    {
+      "path": "features/universal/day_lock.lua",
+      "name": "day_lock"
+    },
+    {
+      "path": "features/universal/inf_jump.lua",
+      "name": "inf_jump"
+    },
+    {
+      "path": "features/universal/noclip.lua",
+      "name": "noclip"
+    },
+    {
+      "path": "features/universal/walkspeed.lua",
+      "name": "walkspeed"
+    }
+  ],
+  "games": [],
+  "external": [
+    {
+      "path": "features/external/AK Admin.txt",
+      "name": "AK Admin",
+      "group": "Loaded Scripts"
+    },
+    {
+      "path": "features/external/Infinite Yield.txt",
+      "name": "Infinite Yield",
+      "group": "Loaded Scripts"
+    },
+    {
+      "path": "features/external/Speed Hub X.txt",
+      "name": "Speed Hub X",
+      "group": "Loaded Scripts"
+    },
+    {
+      "path": "features/external/Talentless.txt",
+      "name": "Talentless",
+      "group": "Loaded Scripts"
+    }
+  ]
+}

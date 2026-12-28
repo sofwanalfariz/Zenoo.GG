@@ -1,0 +1,16 @@
+-- @gameid: 0
+-- Salin jadi features/games/<PlaceId atau GameId>/nama_fitur.lua
+return {
+    Name = "Nama Fitur",
+    GameName = "Nama Game",
+    GameIds = {}, -- isi ID, atau pakai nama folder / header di atas
+    PlaceIds = {},
+    Elements = {
+        {
+            Type = "Button", Section = "Aksi", Title = "Jalankan",
+            Callback = function(ctx)
+                ctx.Notify("Nama Fitur", "Dijalankan")
+            end,
+        },
+    },
+}

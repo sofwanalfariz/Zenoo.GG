@@ -1,0 +1,28 @@
+-- Salin jadi features/universal/nama_fitur.lua
+return {
+    Name = "Nama Fitur",
+    Tab = "Nama Tab",
+    TabIcon = "sliders-horizontal",
+    Order = 100,
+    Enabled = true,
+    PlaceIds = {},
+    GameIds = {},
+    Init = function(ctx)
+        ctx.Logger.Info(ctx.Name, "dimuat")
+    end,
+    Elements = {
+        {
+            Type = "Toggle", Section = "Nama Section", Title = "Judul Kontrol",
+            Desc = "Penjelasan singkat", Default = false,
+            Callback = function(on, ctx)
+                if not on then return end
+                -- ctx.Maid di sini milik toggle ini, dibersihkan otomatis saat OFF / unload
+                ctx.Maid:GiveTask(game:GetService("RunService").Heartbeat:Connect(function()
+                end))
+                ctx.Maid:GiveTask(function()
+                    -- kembalikan nilai asli di sini
+                end)
+            end,
+        },
+    },
+}
