@@ -1,0 +1,96 @@
+-- features/universal/auto_clicker.lua
+return {
+    Name = "Auto Clicker",
+    Tab = "Universal",
+    TabIcon = "mouse-pointer-2",
+    Order = 100,
+    Enabled = true,
+    PlaceIds = {},
+    GameIds = {},
+    Init = function(ctx)
+        -- state default
+        ctx.AutoClickerCPS = 5
+        ctx.Logger.Info(ctx.Name, "dimuat")
+    end,
+    Elements = {
+        {
+            Type = "Slider",
+            Section = "Auto Clicker",
+            Title = "CPS (Clicks Per Second)",
+            Desc = "Seberapa cepat klik otomatis (1 - 100000)",
+            Min = 1,
+            Max = 100000,
+            Default = 5,
+            Callback = function(value, ctx)
+                ctx.AutoClickerCPS = math.clamp(
+                    math.floor(value + 0.5),
+                    1,
+                    100000
+                )
+            end,
+        },
+        {
+            Type = "Toggle",
+            Section = "Auto Clicker",
+            Title = "Auto Clicker",
+            Desc = "Klik otomatis di posisi kursor",
+            Default = false,
+            Callback = function(on, ctx)
+                if not on then return end
+
+                local VirtualInputManager = game:GetService("VirtualInputManager")
+                local UserInputService = game:GetService("UserInputService")
+                local RunService = game:GetService("RunService")
+
+                local lastClick = 0
+
+                local function doClick()
+                    local pos = UserInputService:GetMouseLocation()
+
+                    VirtualInputManager:SendMouseButtonEvent(
+                        pos.X,
+                        pos.Y,
+                        0,
+                        true,
+                        game,
+                        1
+                    )
+                    VirtualInputManager:SendMouseButtonEvent(
+                        pos.X,
+                        pos.Y,
+                        0,
+                        false,
+                        game,
+                        1
+                    )
+                end
+
+                -- ctx.Maid milik toggle ini -> otomatis disconnect saat OFF / unload
+                ctx.Maid:GiveTask(RunService.Heartbeat:Connect(function()
+                    local cps = ctx.AutoClickerCPS or 5
+                    local interval = 1 / cps
+                    local now = os.clock()
+
+                    if now - lastClick >= interval then
+                        lastClick = now
+
+                        local ok, err = pcall(doClick)
+                        if not ok then
+                            ctx.Logger.Warn(
+                                ctx.Name,
+                                "Click error: " .. tostring(err)
+                            )
+                        end
+                    end
+                end))
+
+                -- cleanup (di sini tidak ada state eksternal yang perlu direstore,
+                -- tapi dibiarkan kalau nanti mau ditambah)
+                ctx.Maid:GiveTask(function()
+                    -- reset sentinel
+                    lastClick = 0
+                end)
+            end,
+        },
+    },
+}
